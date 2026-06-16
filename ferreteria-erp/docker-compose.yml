@@ -1,0 +1,24 @@
+# Ferretería ERP — PostgreSQL para desarrollo local
+# Ejecutar con: docker-compose up -d
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: ferreteriaerp_db
+    environment:
+      POSTGRES_USER: ferreteria
+      POSTGRES_PASSWORD: ferreteria_dev_2026
+      POSTGRES_DB: ferreteriaerp
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ferreteria -d ferreteriaerp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
